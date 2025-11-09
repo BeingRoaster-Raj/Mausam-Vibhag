@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WeatherNow — Janch Kendra</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="container">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 12a9 9 0 1118 0 9 9 0 01-18 0z" stroke="currentColor" stroke-width="2"/>
+        <path d="M7 13.5h10M8.5 10h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>WeatherNow</h1>
+    </div>
+    <div class="controls">
+      <form id="search-form">
+        <input id="city-input" type="text" placeholder="Search city (e.g., Delhi)" aria-label="City name" required />
+        <button id="search-btn" type="submit">Search</button>
+      </form>
+      <button id="geo-btn" class="ghost" title="Use my location">Use Location</button>
+      <div class="toggle">
+        <input type="checkbox" id="unit-toggle" />
+        <label for="unit-toggle" id="unit-label">°C</label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="current" class="card">
+      <div class="card-header">
+        <h2>Current Weather</h2>
+        <span id="updated-at" class="muted"></span>
+      </div>
+      <div id="current-content" class="current-grid">
+        <div class="skeleton big"></div>
+      </div>
+    </section>
+
+    <section id="forecast" class="card">
+      <div class="card-header">
+        <h2>5‑Day Forecast</h2>
+        <div class="legend muted">Daily high / low</div>
+      </div>
+      <div id="forecast-grid" class="forecast-grid">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <p>Built with <a href="https://openweathermap.org/api" target="_blank" rel="noreferrer">OpenWeatherMap API</a>. Type a city or use your current location.</p>
+    <button id="back-to-top" class="back-to-top" aria-label="Back to top">↑</button>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
